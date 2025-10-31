@@ -1,0 +1,133 @@
+<div class="min-h-screen bg-gradient-to-br from-red-50 to-pink-100 py-12">
+    <div class="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="bg-white rounded-lg shadow-xl p-8 text-center">
+            <div class="w-16 h-16 bg-red-500 rounded-full mx-auto mb-6 flex items-center justify-center">
+                <span class="text-white text-2xl font-bold">✗</span>
+            </div>
+            
+            <h1 class="text-3xl font-bold text-gray-900 mb-4">{{title}}</h1>
+            <p class="text-lg text-gray-600 mb-8">We're sorry, but your payment could not be processed.</p>
+            
+            <div class="error-details">
+                <h2>Transaction Information</h2>
+                <div class="details-grid">
+                    <div class="detail-item">
+                        <span class="label">Order ID:</span>
+                        <span class="value">{{orderId}}</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="label">Payment Status:</span>
+                        <span class="value status-failed">Failed</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="label">Error Message:</span>
+                        <span class="value error-text">{{errorMessage}}</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="label">Date & Time:</span>
+                        <span class="value">{{formatDate}}</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="possible-reasons">
+                <h3>Possible Reasons for Failure</h3>
+                <ul>
+                    <li>Insufficient funds in your account</li>
+                    <li>Card expired or blocked</li>
+                    <li>Incorrect card details entered</li>
+                    <li>Transaction limit exceeded</li>
+                    <li>Network connectivity issues</li>
+                    <li>Bank server temporarily unavailable</li>
+                </ul>
+            </div>
+            
+            <div class="retry-section">
+                <h3>What Can You Do?</h3>
+                <div class="suggestions">
+                    <div class="suggestion">
+                        <strong>1. Check Your Details</strong>
+                        <p>Verify your card number, expiry date, and CVV</p>
+                    </div>
+                    <div class="suggestion">
+                        <strong>2. Try Different Payment Method</strong>
+                        <p>Use a different card or payment option</p>
+                    </div>
+                    <div class="suggestion">
+                        <strong>3. Contact Your Bank</strong>
+                        <p>Ensure your card is activated for online transactions</p>
+                    </div>
+                    <div class="suggestion">
+                        <strong>4. Try Again Later</strong>
+                        <p>Sometimes the issue is temporary</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="action-buttons">
+                <a href="/payment" class="btn btn-primary">
+                    <i class="icon-retry"></i>
+                    Try Again
+                </a>
+                <a href="/" class="btn btn-secondary">
+                    Go to Home
+                </a>
+                <a href="#" onclick="contactSupport()" class="btn btn-outline">
+                    Contact Support
+                </a>
+            </div>
+            
+            <div class="help-section">
+                <h3>Need Immediate Help?</h3>
+                <div class="contact-options">
+                    <div class="contact-item">
+                        <strong>Email:</strong> support@example.com
+                    </div>
+                    <div class="contact-item">
+                        <strong>Phone:</strong> 1800-XXX-XXXX (24/7)
+                    </div>
+                    <div class="contact-item">
+                        <strong>Live Chat:</strong> Available on our website
+                    </div>
+                </div>
+                <p><em>Please have your Order ID ready when contacting support</em></p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Set current date and time
+    const now = new Date();
+    const formattedDate = now.toLocaleString('en-IN', {
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit'
+    });
+    
+    const dateElement = document.querySelector('.detail-item .value:last-child');
+    if (dateElement && dateElement.textContent === '{{formatDate}}') {
+        dateElement.textContent = formattedDate;
+    }
+});
+
+function contactSupport() {
+    const orderId = '{{orderId}}';
+    const subject = encodeURIComponent(`Payment Failure - Order ID: ${orderId}`);
+    const body = encodeURIComponent(`Hi,\n\nI faced an issue with my payment for Order ID: ${orderId}\nError: {{errorMessage}}\n\nPlease help me resolve this issue.\n\nThanks`);
+    
+    window.location.href = `mailto:support@example.com?subject=${subject}&body=${body}`;
+}
+
+// Copy order ID functionality
+function copyOrderId() {
+    const orderId = '{{orderId}}';
+    navigator.clipboard.writeText(orderId).then(function() {
+        showAlert('Order ID copied to clipboard!', 'success');
+    });
+}
+</script>

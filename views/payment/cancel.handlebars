@@ -1,0 +1,74 @@
+<div class="min-h-screen bg-gradient-to-br from-yellow-50 to-orange-100 py-12">
+    <div class="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="bg-white rounded-lg shadow-xl p-8 text-center">
+            <div class="w-16 h-16 bg-yellow-500 rounded-full mx-auto mb-6 flex items-center justify-center">
+                <span class="text-white text-2xl font-bold">⚠</span>
+            </div>
+            
+            <h1 class="text-3xl font-bold text-gray-900 mb-4">{{title}}</h1>
+            <p class="text-lg text-gray-600 mb-8">Your payment has been cancelled.</p>
+            
+            <div class="cancel-info">
+                <h2>What Happened?</h2>
+                <p>You chose to cancel the payment process. No amount has been charged from your account.</p>
+                
+                <div class="info-points">
+                    <div class="info-point">
+                        <span class="icon">💳</span>
+                        <span>No charges were made to your card</span>
+                    </div>
+                    <div class="info-point">
+                        <span class="icon">🔒</span>
+                        <span>Your payment information is secure</span>
+                    </div>
+                    <div class="info-point">
+                        <span class="icon">⏰</span>
+                        <span>You can retry the payment anytime</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="next-options">
+                <h3>What Would You Like to Do?</h3>
+                <div class="options-grid">
+                    <div class="option-card">
+                        <h4>Try Payment Again</h4>
+                        <p>Return to payment page and complete your purchase</p>
+                        <a href="/payment" class="btn btn-primary">Try Again</a>
+                    </div>
+                    <div class="option-card">
+                        <h4>Browse More</h4>
+                        <p>Continue exploring our products and services</p>
+                        <a href="/" class="btn btn-secondary">Go Home</a>
+                    </div>
+                    <div class="option-card">
+                        <h4>Need Help?</h4>
+                        <p>Contact our support team for assistance</p>
+                        <a href="#" onclick="contactSupport()" class="btn btn-outline">Get Help</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="help-section">
+                <h3>Common Reasons for Cancellation</h3>
+                <ul>
+                    <li>Wanted to review the order details again</li>
+                    <li>Decided to use a different payment method</li>
+                    <li>Experienced technical difficulties</li>
+                    <li>Need to check with bank for transaction limits</li>
+                </ul>
+                
+                <p><strong>Remember:</strong> Your order is saved and you can complete it anytime by returning to the payment page.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+function contactSupport() {
+    const subject = encodeURIComponent('Payment Cancellation - Need Assistance');
+    const body = encodeURIComponent(`Hi,\n\nI cancelled my payment and would like assistance with:\n\n[Please describe your issue]\n\nThanks`);
+    
+    window.location.href = `mailto:support@example.com?subject=${subject}&body=${body}`;
+}
+</script>

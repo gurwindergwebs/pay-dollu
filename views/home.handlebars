@@ -1,0 +1,129 @@
+<div class="bg-gradient-to-br from-slate-50 to-blue-50 min-h-screen py-12">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12">
+            <h1 class="text-4xl font-bold text-gray-900 mb-4">{{title}}</h1>
+            <p class="text-xl text-gray-600 max-w-3xl mx-auto">Enter your payment details and complete your payment securely through HDFC Smart Hub</p>
+        </div>
+        
+        <!-- Payment Form -->
+        <div class="max-w-2xl mx-auto bg-white rounded-lg shadow-lg p-8">
+            <h2 class="text-2xl font-bold text-gray-900 mb-8 text-center">Payment Details</h2>
+            
+            <form action="/payment/initiate" method="POST" class="space-y-6">
+                <div>
+                    <label for="amount" class="block text-sm font-medium text-gray-700 mb-2">Payment Amount (₹) *</label>
+                    <input type="number" id="amount" name="amount" required min="1" step="0.01"
+                           placeholder="Enter amount to pay"
+                           class="w-full px-4 py-3 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 text-lg">
+                    <p class="text-sm text-gray-500 mt-1">Enter the amount you want to pay (minimum ₹1)</p>
+                </div>
+                
+                <div>
+                    <label for="customerName" class="block text-sm font-medium text-gray-700 mb-2">Full Name *</label>
+                    <input type="text" id="customerName" name="customerName" required 
+                           placeholder="Enter your full name"
+                           class="w-full px-4 py-3 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                </div>
+                
+                <div>
+                    <label for="customerEmail" class="block text-sm font-medium text-gray-700 mb-2">Email Address *</label>
+                    <input type="email" id="customerEmail" name="customerEmail" required 
+                           placeholder="Enter your email address"
+                           class="w-full px-4 py-3 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                </div>
+                
+                <div>
+                    <label for="customerPhone" class="block text-sm font-medium text-gray-700 mb-2">Phone Number *</label>
+                    <input type="tel" id="customerPhone" name="customerPhone" required 
+                           placeholder="Enter your 10-digit phone number" pattern="[0-9]{10}"
+                           class="w-full px-4 py-3 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                </div>
+                
+                <div class="bg-gray-50 p-6 rounded-lg">
+                    <h3 class="text-lg font-semibold text-gray-900 mb-4">Payment Information</h3>
+                    <div class="space-y-3">
+                        <div class="flex justify-between">
+                            <span class="text-sm text-gray-600">Payment Gateway:</span>
+                            <span class="text-sm font-medium text-blue-600">HDFC Smart Hub</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-sm text-gray-600">Security:</span>
+                            <span class="text-sm font-medium text-green-600">256-bit SSL Encryption</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-sm text-gray-600">Accepted:</span>
+                            <span class="text-sm font-medium text-gray-900">Credit/Debit Cards, Net Banking, UPI</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="flex items-start">
+                    <input type="checkbox" id="agreeTerms" required class="mt-1 mr-3">
+                    <label for="agreeTerms" class="text-sm text-gray-600">
+                        I agree to the <a href="#" target="_blank" class="text-blue-600 hover:text-blue-800 underline">Terms and Conditions</a> and 
+                        <a href="#" target="_blank" class="text-blue-600 hover:text-blue-800 underline">Privacy Policy</a>
+                    </label>
+                </div>
+                
+                <button type="submit" class="w-full bg-gradient-to-r from-blue-600 to-blue-700 text-white py-4 px-6 rounded-md font-medium text-lg hover:from-blue-700 hover:to-blue-800 transition-all transform hover:-translate-y-0.5 hover:shadow-lg">
+                    🔒 Proceed to HDFC Smart Hub
+                </button>
+            </form>
+        </div>
+        
+        <!-- Demo Links for Testing -->
+        <div class="max-w-2xl mx-auto mt-12">
+            <div class="bg-yellow-50 border border-yellow-200 rounded-lg p-6 text-center">
+                <h3 class="text-lg font-semibold text-yellow-800 mb-2">Demo Testing Links</h3>
+                <p class="text-yellow-700 mb-4"><em>For learning purposes - test payment flows:</em></p>
+                <div class="flex space-x-4 justify-center">
+                    <a href="/payment/demo-success" class="bg-green-600 text-white px-4 py-2 rounded-md font-medium hover:bg-green-700 transition-colors">
+                        Test Success Flow
+                    </a>
+                    <a href="/payment/demo-failure" class="bg-red-600 text-white px-4 py-2 rounded-md font-medium hover:bg-red-700 transition-colors">
+                        Test Failure Flow
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+// Form validation
+document.addEventListener('DOMContentLoaded', function() {
+    const form = document.querySelector('form');
+    const amountInput = document.getElementById('amount');
+    
+    // Format amount input as user types
+    amountInput.addEventListener('input', function() {
+        let value = this.value;
+        if (value && !isNaN(value)) {
+            // Remove any non-numeric characters except decimal point
+            value = value.replace(/[^0-9.]/g, '');
+            // Ensure only one decimal point
+            const parts = value.split('.');
+            if (parts.length > 2) {
+                value = parts[0] + '.' + parts.slice(1).join('');
+            }
+            this.value = value;
+        }
+    });
+    
+    // Form submission validation
+    form.addEventListener('submit', function(e) {
+        const amount = parseFloat(amountInput.value);
+        if (!amount || amount <= 0) {
+            e.preventDefault();
+            alert('Please enter a valid payment amount');
+            amountInput.focus();
+            return false;
+        }
+        
+        // Show loading state
+        const submitBtn = form.querySelector('button[type="submit"]');
+        submitBtn.innerHTML = '🔄 Processing...';
+        submitBtn.disabled = true;
+    });
+});
+</script>
